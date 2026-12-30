@@ -1,0 +1,6 @@
+# forge build output
+contracts/out/
+contracts/cache/
+
+# rust
+target/
