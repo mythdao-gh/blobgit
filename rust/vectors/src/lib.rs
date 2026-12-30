@@ -12,8 +12,14 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-//! The pinned `BlobGit` contract (this repo's `contracts/src/BlobGit.sol`, solc 0.8.28, via-ir,
-//! optimizer 200 runs) as a bytecode constant.
+//! The pinned `BlobGit` contract (this repo's `contracts/src/BlobGit.sol`) as a bytecode
+//! constant.
+//!
+//! Pin source (2026-12-30): `forge build` in this repo — solc 0.8.28+commit.7893614a, via-ir,
+//! optimizer 200 runs, evmVersion prague. Verified byte-identical to
+//! `contracts/out/BlobGit.sol/BlobGit.json`'s `bytecode.object` (4300 bytes, 8600 hex chars).
+//! A metadata-hash-only difference means a different build of the same source (solc version /
+//! settings), so re-pin + record the compiler settings in the same change.
 //!
 //! Deployment init code, so every backend's blob-git read test proves the *same* contract shape
 //! and the same storage layout:
@@ -27,15 +33,10 @@
 //! slot 5  _blobLocations  mapping(uint256 => uint256[])
 //! ```
 //!
-//! # Provenance of the pin
+//! # Re-pinning
 //!
-//! This constant is `forge build`'s `bytecode.object` for this repo's
-//! `contracts/src/BlobGit.sol`, using this repo's top-level `foundry.toml`:
-//! `solc 0.8.28`, `optimizer = true`, `optimizer_runs = 200`, `via_ir = true`.
-//!
-//! Re-pin it whenever `BlobGit.sol` changes, with exactly that compiler configuration
-//! (the CBOR metadata hash at the end of the bytecode is a hash of the compiler input, so a
-//! different settings tuple produces a different constant for the same source):
+//! Re-pin whenever `BlobGit.sol` changes, with exactly the compiler configuration in this repo's
+//! `foundry.toml` (`solc 0.8.28`, `optimizer = true`, `optimizer_runs = 200`, `via_ir = true`):
 //!
 //! ```text
 //! jq -r '.bytecode.object' contracts/out/BlobGit.sol/BlobGit.json

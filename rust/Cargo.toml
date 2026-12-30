@@ -11,7 +11,7 @@ license = "MIT OR Apache-2.0"
 # its own repo; no sibling paths, no workspace:* across repos).
 [workspace.dependencies]
 # steel-restole — the Steel commitment layer (steel-core) and, for the guests,
-# the per-backend core crates. Filtered history (target/ stripped): ed11afb.
+# the per-backend core crates. Post-split head f44bc4e (blobgit removed there).
 steel-core = { git = "https://github.com/mythdao-gh/steel-restole", rev = "f44bc4e9e23dfeb4a6e305e683e4ca2aab6a4b27", default-features = false }
 # prawna — the on-blob payload framing (PRAWNAB1 envelope, 31-bytes-per-field-
 # element packing, manifest root, versioned hash, availability horizon).
