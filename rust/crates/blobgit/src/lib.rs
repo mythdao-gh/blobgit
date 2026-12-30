@@ -16,7 +16,7 @@
 //! blob anchor at a committed block.
 //!
 //! This is a real, reusable service (not an example): the `BlobGitRead` app logic, the `sol!`
-//! interface for prawna's `BlobGit` contract, the journal layout, and the request type the host
+//! interface for this repo's `BlobGit` contract, the journal layout, and the request type the host
 //! passes to a guest. The per-backend guest binaries (`backends/*/methods/guest/src/bin/blobgit.rs`)
 //! are thin wrappers around [`BlobGitRead::read`] and [`BlobGitRead::journal`].
 //!
@@ -35,7 +35,7 @@ use steel_core::SteelGuestEnv;
 use steel_core::ethereum::EthCallError;
 
 alloy_sol_types::sol! {
-    /// The `BlobGit` read surface (see prawna's `contracts/src/BlobGit.sol`).
+    /// The `BlobGit` read surface (see this repo's `contracts/src/BlobGit.sol`).
     ///
     /// `refs` is a `mapping(uint256 => mapping(bytes32 => bytes32))`; `refsBatch` reads N refs in
     /// one view call (one tx, one proof per touched account). `repoOf` returns the repo struct
@@ -159,7 +159,7 @@ impl BlobGitRead {
     /// # Changing this layout is a joint edit
     ///
     /// A tail change is **not** a drop-in here: the on-chain verifier's decoder
-    /// (`BlobGitVerifier`/`BlobGitJournal` in mythdao-gh/prawna) must be updated in the same
+    /// (`BlobGitVerifier`/`BlobGitJournal` in this repo's `contracts/src/`) must be updated in the same
     /// change, and the test vector (`conformance/src/blobgit.rs`) bumped so both sides pin the
     /// new shape. That decoder does its own length check (`tail.length !=
     /// abi.encode(...).length` → `TrailingData`), so an appended field is rejected there. A

@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-//! The pinned `BlobGit` contract (prawna `contracts/src/BlobGit.sol`, solc 0.8.28, via-ir,
+//! The pinned `BlobGit` contract (this repo's `contracts/src/BlobGit.sol`, solc 0.8.28, via-ir,
 //! optimizer 200 runs) as a bytecode constant.
 //!
 //! Deployment init code, so every backend's blob-git read test proves the *same* contract shape
