@@ -3704,7 +3704,7 @@ checksum = "a2eb9349b6444b326872e140eb1cf5e7c522154d69e7a0ffb0fb81c06b37543f"
 [[package]]
 name = "steel-core"
 version = "0.0.1"
-source = "git+https://github.com/mythdao-gh/steel-restole?rev=f44bc4e9e23dfeb4a6e305e683e4ca2aab6a4b27#f44bc4e9e23dfeb4a6e305e683e4ca2aab6a4b27"
+source = "git+https://github.com/mythdao-gh/steel-restole?rev=a60b4ef1dbba28ae2c7386542cdde3022e43f46b#a60b4ef1dbba28ae2c7386542cdde3022e43f46b"
 dependencies = [
  "alloy-consensus",
  "alloy-eips 2.1.1",
@@ -3731,7 +3731,7 @@ dependencies = [
 [[package]]
 name = "steel-ziren-core"
 version = "0.0.1"
-source = "git+https://github.com/mythdao-gh/steel-restole?rev=f44bc4e9e23dfeb4a6e305e683e4ca2aab6a4b27#f44bc4e9e23dfeb4a6e305e683e4ca2aab6a4b27"
+source = "git+https://github.com/mythdao-gh/steel-restole?rev=a60b4ef1dbba28ae2c7386542cdde3022e43f46b#a60b4ef1dbba28ae2c7386542cdde3022e43f46b"
 dependencies = [
  "alloy-primitives",
  "steel-core",

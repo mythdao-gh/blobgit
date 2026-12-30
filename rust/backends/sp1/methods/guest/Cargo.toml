@@ -10,8 +10,8 @@ publish = false
 
 [dependencies]
 blobgit = { path = "../../../../crates/blobgit" }
-steel-core = { git = "https://github.com/mythdao-gh/steel-restole", rev = "f44bc4e9e23dfeb4a6e305e683e4ca2aab6a4b27", features = ["codec-postcard", "codec-cbor"] }
-steel-sp1-core = { git = "https://github.com/mythdao-gh/steel-restole", rev = "f44bc4e9e23dfeb4a6e305e683e4ca2aab6a4b27" }
+steel-core = { git = "https://github.com/mythdao-gh/steel-restole", rev = "a60b4ef1dbba28ae2c7386542cdde3022e43f46b", features = ["codec-postcard", "codec-cbor"] }
+steel-sp1-core = { git = "https://github.com/mythdao-gh/steel-restole", rev = "a60b4ef1dbba28ae2c7386542cdde3022e43f46b" }
 sp1-zkvm = { version = "6.10", default-features = false, features = ["lib"] }
 alloy-primitives = { version = "1.5", default-features = false }
 alloy-sol-types = { version = "1.5", default-features = false }

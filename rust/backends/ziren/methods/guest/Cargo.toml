@@ -10,8 +10,8 @@ publish = false
 
 [dependencies]
 blobgit = { path = "../../../../crates/blobgit" }
-steel-core = { git = "https://github.com/mythdao-gh/steel-restole", rev = "f44bc4e9e23dfeb4a6e305e683e4ca2aab6a4b27", features = ["std", "codec-postcard", "codec-cbor"] }
-steel-ziren-core = { git = "https://github.com/mythdao-gh/steel-restole", rev = "f44bc4e9e23dfeb4a6e305e683e4ca2aab6a4b27" }
+steel-core = { git = "https://github.com/mythdao-gh/steel-restole", rev = "a60b4ef1dbba28ae2c7386542cdde3022e43f46b", features = ["std", "codec-postcard", "codec-cbor"] }
+steel-ziren-core = { git = "https://github.com/mythdao-gh/steel-restole", rev = "a60b4ef1dbba28ae2c7386542cdde3022e43f46b" }
 zkm-zkvm = { git = "https://github.com/ProjectZKM/Ziren", package = "zkm-zkvm", features = ["embedded"] }
 alloy-primitives = { version = "1.8" }
 # The zkm toolchain's rustc is 1.94.0-dev, older than alloy 2.2+'s MSRV; pin the alloy family

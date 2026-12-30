@@ -17,9 +17,9 @@ blobgit = { path = "../../../crates/blobgit" }
 blobgit-vectors = { path = "../../../vectors" }
 airbender-host = { git = "https://github.com/matter-labs/airbender-platform", tag = "v0.4.0", package = "airbender-host", default-features = false }
 riscv_transpiler = { git = "https://github.com/matter-labs/zksync-airbender", tag = "v0.7.0", package = "riscv_transpiler", default-features = false }
-steel-core = { git = "https://github.com/mythdao-gh/steel-restole", rev = "f44bc4e9e23dfeb4a6e305e683e4ca2aab6a4b27", features = ["host", "codec-cbor", "codec-postcard"] }
-steel-airbender-core = { git = "https://github.com/mythdao-gh/steel-restole", rev = "f44bc4e9e23dfeb4a6e305e683e4ca2aab6a4b27" }
-steel-airbender-host = { git = "https://github.com/mythdao-gh/steel-restole", rev = "f44bc4e9e23dfeb4a6e305e683e4ca2aab6a4b27" }
+steel-core = { git = "https://github.com/mythdao-gh/steel-restole", rev = "a60b4ef1dbba28ae2c7386542cdde3022e43f46b", features = ["host", "codec-cbor", "codec-postcard"] }
+steel-airbender-core = { git = "https://github.com/mythdao-gh/steel-restole", rev = "a60b4ef1dbba28ae2c7386542cdde3022e43f46b" }
+steel-airbender-host = { git = "https://github.com/mythdao-gh/steel-restole", rev = "a60b4ef1dbba28ae2c7386542cdde3022e43f46b" }
 alloy = { version = "2.0", features = ["std", "reqwest", "essentials", "node-bindings"] }
 alloy-primitives = { version = "1.5" }
 tokio = { version = "1.35", features = ["rt-multi-thread", "macros"] }

@@ -15,9 +15,9 @@ zkm-build = { git = "https://github.com/ProjectZKM/Ziren", package = "zkm-build"
 blobgit = { path = "../../../crates/blobgit" }
 blobgit-vectors = { path = "../../../vectors" }
 zkm-sdk = { git = "https://github.com/ProjectZKM/Ziren", package = "zkm-sdk" }
-steel-core = { git = "https://github.com/mythdao-gh/steel-restole", rev = "f44bc4e9e23dfeb4a6e305e683e4ca2aab6a4b27", features = ["host", "codec-cbor", "codec-postcard"] }
-steel-ziren-core = { git = "https://github.com/mythdao-gh/steel-restole", rev = "f44bc4e9e23dfeb4a6e305e683e4ca2aab6a4b27" }
-steel-ziren-host = { git = "https://github.com/mythdao-gh/steel-restole", rev = "f44bc4e9e23dfeb4a6e305e683e4ca2aab6a4b27" }
+steel-core = { git = "https://github.com/mythdao-gh/steel-restole", rev = "a60b4ef1dbba28ae2c7386542cdde3022e43f46b", features = ["host", "codec-cbor", "codec-postcard"] }
+steel-ziren-core = { git = "https://github.com/mythdao-gh/steel-restole", rev = "a60b4ef1dbba28ae2c7386542cdde3022e43f46b" }
+steel-ziren-host = { git = "https://github.com/mythdao-gh/steel-restole", rev = "a60b4ef1dbba28ae2c7386542cdde3022e43f46b" }
 alloy = { version = "2.0", features = ["std", "reqwest", "essentials", "node-bindings"] }
 alloy-primitives = { version = "1.8" }
 tokio = { version = "1.35", features = ["rt-multi-thread", "macros"] }
