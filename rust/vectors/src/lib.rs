@@ -12,8 +12,15 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-//! The pinned `BlobGit` contract (this repo's `contracts/src/BlobGit.sol`, solc 0.8.28, via-ir,
-//! optimizer 200 runs) as a bytecode constant.
+//! The pinned `BlobGit` contract (this repo's `contracts/src/BlobGit.sol`) as a bytecode
+//! constant.
+//!
+//! Pin source (2026-12-30): `forge build` in this repo — solc 0.8.28+commit.7893614a, via-ir,
+//! optimizer 200 runs, evmVersion prague. Verified byte-identical to
+//! `contracts/out/BlobGit.sol/BlobGit.json`'s `bytecode.object` (4300 bytes, 8600 hex chars).
+//! Re-pin with: `node -e` over that JSON (or `bash contracts/pin.sh` when it lands); a
+//! metadata-hash-only difference means a different build of the same source (solc version /
+//! settings), so re-pin + record the compiler settings in the same change.
 //!
 //! Deployment init code, so every backend's blob-git read test proves the *same* contract shape
 //! and the same storage layout:
