@@ -3830,7 +3830,7 @@ dependencies = [
 [[package]]
 name = "prawna-blob"
 version = "0.0.1"
-source = "git+https://github.com/mythdao-gh/prawna?rev=0613eb7#0613eb7efbac302d6190a3a938471f77aeef5554"
+source = "git+https://github.com/mythdao-gh/prawna?rev=f9d07e2935c7ee4d3e7641b7d31160e008f51c84#f9d07e2935c7ee4d3e7641b7d31160e008f51c84"
 dependencies = [
  "sha2",
  "sha3 0.10.9",

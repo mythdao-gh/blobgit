@@ -15,7 +15,7 @@ license = "MIT OR Apache-2.0"
 steel-core = { git = "https://github.com/mythdao-gh/steel-restole", rev = "ed11afb52cc6c60ca04a540f30b7b3c90b5d3a38", default-features = false }
 # prawna — the on-blob payload framing (PRAWNAB1 envelope, 31-bytes-per-field-
 # element packing, manifest root, versioned hash, availability horizon).
-prawna-blob = { git = "https://github.com/mythdao-gh/prawna", rev = "0613eb7" }
+prawna-blob = { git = "https://github.com/mythdao-gh/prawna", rev = "f9d07e2935c7ee4d3e7641b7d31160e008f51c84" }
 
 alloy-primitives = { version = "1.5", default-features = false }
 alloy-sol-types = { version = "1.5", default-features = false }
