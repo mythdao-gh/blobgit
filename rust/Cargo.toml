@@ -1,0 +1,24 @@
+[workspace]
+resolver = "2"
+members = ["crates/blobgit", "vectors"]
+
+[workspace.package]
+version = "0.0.1"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+
+# Pinned dependencies (the split rule: every dependency pins an exact commit of
+# its own repo; no sibling paths, no workspace:* across repos).
+[workspace.dependencies]
+# steel-restole — the Steel commitment layer (steel-core) and, for the guests,
+# the per-backend core crates. Filtered history (target/ stripped): ed11afb.
+steel-core = { git = "https://github.com/mythdao-gh/steel-restole", rev = "ed11afb52cc6c60ca04a540f30b7b3c90b5d3a38", default-features = false }
+# prawna — the on-blob payload framing (PRAWNAB1 envelope, 31-bytes-per-field-
+# element packing, manifest root, versioned hash, availability horizon).
+prawna-blob = { git = "https://github.com/mythdao-gh/prawna", rev = "0613eb7" }
+
+alloy-primitives = { version = "1.5", default-features = false }
+alloy-sol-types = { version = "1.5", default-features = false }
+serde = { version = "1.0", default-features = false, features = ["derive", "alloc"] }
+alloy = { version = "2.0", default-features = false }
+anyhow = "1.0"

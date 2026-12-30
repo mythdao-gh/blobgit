@@ -1,0 +1,13 @@
+[package]
+name = "blobgit"
+description = "Guest app: prove a BlobGit repo's ref table and anchor at a committed block."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+steel-core = { workspace = true }
+alloy-primitives = { workspace = true }
+alloy-sol-types = { workspace = true }
+serde = { workspace = true }
+prawna-blob = { workspace = true }
