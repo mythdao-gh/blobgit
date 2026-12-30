@@ -10,7 +10,9 @@ check** — the two things the chain can verify.
 contracts/src/BlobGit.sol          the registry: repos, refs, blob-anchor surface, push auth
 contracts/src/BlobGitVerifier.sol  the Steel journal verifier (dependency questions for consumers)
 contracts/test/                    forge tests (42: 17 + 25)
-rust/                              the zkVM guest app (steel-blobgit) + per-backend guests
+rust/crates/blobgit/               the guest app crate: BlobGitRead, journal, request (+ pack framing)
+rust/vectors/                      the pinned BlobGit bytecode + shared read vector
+rust/backends/<vm>/methods/        per-backend guest binary + end-to-end test (risc0, ziren, sp1, airbender)
 ```
 
 ## The contract
@@ -68,5 +70,15 @@ requires `tail.length` to match — a grown tail is a deliberate joint edit.
 ## Tests
 
 ```sh
-forge test        # 42 (BlobGit 17, BlobGitVerifier 25)
+forge test                                   # 42 (BlobGit 17, BlobGitVerifier 25)
+cargo test --manifest-path rust/Cargo.toml   # blobgit crate + vector unit tests
+```
+
+Per-backend guest tests (each backend is its own workspace; they need their toolchain):
+
+```sh
+cargo test --manifest-path rust/backends/risc0/methods/Cargo.toml                     # 2 (Prague + Base Mainnet)
+RUSTUP_TOOLCHAIN=nightly-2026-09-17 cargo test --release --manifest-path rust/backends/ziren/methods/Cargo.toml
+RUSTUP_TOOLCHAIN=nightly-2026-08-18 cargo test --manifest-path rust/backends/airbender/methods/Cargo.toml
+cargo test --manifest-path rust/backends/sp1/methods/Cargo.toml                       # prefetched-oracle replay
 ```

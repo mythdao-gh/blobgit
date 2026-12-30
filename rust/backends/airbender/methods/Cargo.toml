@@ -1,0 +1,40 @@
+[package]
+name = "blobgit-methods-airbender"
+description = "airbender BlobGit guest methods + end-to-end tests (embeds the guest ELF)."
+version = "0.0.1"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[workspace]
+
+[build-dependencies]
+airbender-core = { git = "https://github.com/matter-labs/airbender-platform", tag = "v0.4.0", package = "airbender-core", default-features = false, features = ["host"] }
+sha2 = "0.10"
+
+[dev-dependencies]
+blobgit = { path = "../../../crates/blobgit" }
+blobgit-vectors = { path = "../../../vectors" }
+airbender-host = { git = "https://github.com/matter-labs/airbender-platform", tag = "v0.4.0", package = "airbender-host", default-features = false }
+riscv_transpiler = { git = "https://github.com/matter-labs/zksync-airbender", tag = "v0.7.0", package = "riscv_transpiler", default-features = false }
+steel-core = { git = "https://github.com/mythdao-gh/steel-restole", rev = "f44bc4e9e23dfeb4a6e305e683e4ca2aab6a4b27", features = ["host", "codec-cbor", "codec-postcard"] }
+steel-airbender-core = { git = "https://github.com/mythdao-gh/steel-restole", rev = "f44bc4e9e23dfeb4a6e305e683e4ca2aab6a4b27" }
+steel-airbender-host = { git = "https://github.com/mythdao-gh/steel-restole", rev = "f44bc4e9e23dfeb4a6e305e683e4ca2aab6a4b27" }
+alloy = { version = "2.0", features = ["std", "reqwest", "essentials", "node-bindings"] }
+alloy-primitives = { version = "1.5" }
+tokio = { version = "1.35", features = ["rt-multi-thread", "macros"] }
+anyhow = "1.0"
+
+# The Airbender circuit definition crates are huge const arrays; LLVM's DWARF emitter
+# crashes (SIGBUS) on them at debuginfo=2. Keep their debuginfo off for host builds.
+[profile.dev.package.keccak_special5]
+debug = 0
+
+[profile.dev.package.circuit_common]
+debug = 0
+
+[profile.dev.package.prover]
+debug = 0
+
+[profile.dev.package.setups]
+debug = 0

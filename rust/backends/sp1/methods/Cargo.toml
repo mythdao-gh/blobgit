@@ -1,0 +1,20 @@
+[package]
+name = "blobgit-methods-sp1"
+description = "sp1 BlobGit guest methods + end-to-end test (prefetched oracle protocol)."
+version = "0.0.1"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[workspace]
+
+[dev-dependencies]
+blobgit = { path = "../../../crates/blobgit" }
+blobgit-vectors = { path = "../../../vectors" }
+steel-core = { git = "https://github.com/mythdao-gh/steel-restole", rev = "f44bc4e9e23dfeb4a6e305e683e4ca2aab6a4b27", features = ["host", "codec-cbor", "codec-postcard"] }
+steel-sp1-core = { git = "https://github.com/mythdao-gh/steel-restole", rev = "f44bc4e9e23dfeb4a6e305e683e4ca2aab6a4b27" }
+steel-sp1-host = { git = "https://github.com/mythdao-gh/steel-restole", rev = "f44bc4e9e23dfeb4a6e305e683e4ca2aab6a4b27" }
+alloy = { version = "2.0", features = ["std", "reqwest", "essentials", "node-bindings"] }
+alloy-primitives = { version = "1.5" }
+tokio = { version = "1.35", features = ["rt-multi-thread", "macros"] }
+anyhow = "1.0"

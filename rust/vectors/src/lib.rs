@@ -26,6 +26,24 @@
 //! slot 4  _blobHashes     mapping(uint256 => bytes32[])
 //! slot 5  _blobLocations  mapping(uint256 => uint256[])
 //! ```
+//!
+//! # Provenance of the pin
+//!
+//! This constant is `forge build`'s `bytecode.object` for this repo's
+//! `contracts/src/BlobGit.sol`, using this repo's top-level `foundry.toml`:
+//! `solc 0.8.28`, `optimizer = true`, `optimizer_runs = 200`, `via_ir = true`.
+//!
+//! Re-pin it whenever `BlobGit.sol` changes, with exactly that compiler configuration
+//! (the CBOR metadata hash at the end of the bytecode is a hash of the compiler input, so a
+//! different settings tuple produces a different constant for the same source):
+//!
+//! ```text
+//! jq -r '.bytecode.object' contracts/out/BlobGit.sol/BlobGit.json
+//! ```
+//!
+//! A mismatch is a real failure, not a formatting difference: the init code is what the guest
+//! test `anvil_set_code`s onto the target address, so a stale pin would prove a *different*
+//! contract than the one this repo ships.
 
 /// `BlobGit` deployment (init) bytecode, hex-encoded.
 pub const BLOB_GIT_INIT_HEX: &str = concat!(

@@ -12,7 +12,7 @@ license = "MIT OR Apache-2.0"
 [workspace.dependencies]
 # steel-restole — the Steel commitment layer (steel-core) and, for the guests,
 # the per-backend core crates. Filtered history (target/ stripped): ed11afb.
-steel-core = { git = "https://github.com/mythdao-gh/steel-restole", rev = "ed11afb52cc6c60ca04a540f30b7b3c90b5d3a38", default-features = false }
+steel-core = { git = "https://github.com/mythdao-gh/steel-restole", rev = "f44bc4e9e23dfeb4a6e305e683e4ca2aab6a4b27", default-features = false }
 # prawna — the on-blob payload framing (PRAWNAB1 envelope, 31-bytes-per-field-
 # element packing, manifest root, versioned hash, availability horizon).
 prawna-blob = { git = "https://github.com/mythdao-gh/prawna", rev = "f9d07e2935c7ee4d3e7641b7d31160e008f51c84" }

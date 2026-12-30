@@ -1,0 +1,16 @@
+[package]
+name = "blobgit-guest-airbender"
+description = "Airbender (RISC-V) BlobGit read guest: proves a BlobGit repo's refs + anchor at a block."
+version = "0.0.1"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[workspace]
+
+[dependencies]
+airbender = { git = "https://github.com/matter-labs/airbender-platform", tag = "v0.4.0", package = "airbender-sdk", features = ["std"] }
+blobgit = { path = "../../../../crates/blobgit" }
+steel-core = { git = "https://github.com/mythdao-gh/steel-restole", rev = "f44bc4e9e23dfeb4a6e305e683e4ca2aab6a4b27", features = ["codec-postcard", "codec-cbor"] }
+steel-airbender-core = { git = "https://github.com/mythdao-gh/steel-restole", rev = "f44bc4e9e23dfeb4a6e305e683e4ca2aab6a4b27" }
+alloy-primitives = { version = "1.5" }

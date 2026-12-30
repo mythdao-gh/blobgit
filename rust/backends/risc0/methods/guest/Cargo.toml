@@ -1,0 +1,22 @@
+[package]
+name = "blobgit-guest-risc0"
+description = "risc0 BlobGit read guest: proves a BlobGit repo's refs + anchor at a block."
+version = "0.0.1"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[workspace]
+
+[dependencies]
+blobgit = { path = "../../../../crates/blobgit" }
+steel-core = { git = "https://github.com/mythdao-gh/steel-restole", rev = "f44bc4e9e23dfeb4a6e305e683e4ca2aab6a4b27", features = ["codec-postcard", "codec-cbor"] }
+steel-risc0-core = { git = "https://github.com/mythdao-gh/steel-restole", rev = "f44bc4e9e23dfeb4a6e305e683e4ca2aab6a4b27" }
+risc0-zkvm = { version = "3.0.6", default-features = false, features = ["std"] }
+# tiny-keccak backend routes all alloy keccak through the patched crate (risc0 precompile)
+alloy-primitives = { version = "1.5", features = ["tiny-keccak"] }
+
+[patch.crates-io]
+# risc0 keccak/sha256 precompile acceleration in the guest
+tiny-keccak = { git = "https://github.com/risc0/tiny-keccak", tag = "tiny-keccak/v2.0.2-risczero.0" }
+sha2 = { git = "https://github.com/risc0/RustCrypto-hashes", tag = "sha2-v0.10.9-risczero.0" }

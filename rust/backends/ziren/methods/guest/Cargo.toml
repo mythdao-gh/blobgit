@@ -1,0 +1,25 @@
+[package]
+name = "blobgit-guest-ziren"
+description = "Ziren (zkMIPS) BlobGit read guest: proves a BlobGit repo's refs + anchor at a block."
+version = "0.0.1"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[workspace]
+
+[dependencies]
+blobgit = { path = "../../../../crates/blobgit" }
+steel-core = { git = "https://github.com/mythdao-gh/steel-restole", rev = "f44bc4e9e23dfeb4a6e305e683e4ca2aab6a4b27", features = ["std", "codec-postcard", "codec-cbor"] }
+steel-ziren-core = { git = "https://github.com/mythdao-gh/steel-restole", rev = "f44bc4e9e23dfeb4a6e305e683e4ca2aab6a4b27" }
+zkm-zkvm = { git = "https://github.com/ProjectZKM/Ziren", package = "zkm-zkvm", features = ["embedded"] }
+alloy-primitives = { version = "1.8" }
+# The zkm toolchain's rustc is 1.94.0-dev, older than alloy 2.2+'s MSRV; pin the alloy family
+# to the version steel-restole's Ziren guest lock resolves (2.1.1).
+alloy-consensus = "=2.1.1"
+alloy-eips = "=2.1.1"
+alloy-rpc-types = "=2.1.1"
+alloy-rpc-types-eth = "=2.1.1"
+alloy-serde = "=2.1.1"
+alloy-network-primitives = "=2.1.1"
+alloy-tx-macros = "=2.1.1"

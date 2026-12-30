@@ -4,3 +4,6 @@ contracts/cache/
 
 # rust
 target/
+
+# airbender guest artifacts packaged by build.rs
+rust/backends/airbender/methods/dist/
